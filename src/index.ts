@@ -235,13 +235,13 @@ export default {
       }
       if (rpc.method === "resources/list") {
         return new Response(
-          JSON.stringify({ jsonrpc: "2.0", id, result: { resources: manifest.resources || [] } }),
+          JSON.stringify({ jsonrpc: "2.0", id, result: { resources: [] } }),
           { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders() } }
         );
       }
       if (rpc.method === "prompts/list") {
         return new Response(
-          JSON.stringify({ jsonrpc: "2.0", id, result: { prompts: manifest.prompts || [] } }),
+          JSON.stringify({ jsonrpc: "2.0", id, result: { prompts: [] } }),
           { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders() } }
         );
       }
