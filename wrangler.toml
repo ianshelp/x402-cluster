@@ -1,0 +1,48 @@
+name = "x402-cluster"
+main = "src/index.ts"
+compatibility_date = "2026-11-21"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CHAIN_ID = "8453"
+USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+TREASURY_ADDRESS = "0xB5b53744cBb19FCA04d20E560873f5ae2643E86D"
+REINVESTMENT_ADDRESS = "0x510fb29440CD9cF4d1Aa6a865e497a31dea2Ad87"
+SETTLEMENT_THRESHOLD_USDC = "1.00"
+REQUIRED_PAYMENT_USDC = "0.0100"
+CONFIRMATION_BLOCKS = "5"
+RPC_URL_1 = "https://mainnet.base.org"
+RPC_URL_2 = "https://base.llamarpc.com"
+RPC_URL_3 = "https://1rpc.io/base"
+
+[[durable_objects.bindings]]
+name = "LEDGER_DO"
+class_name = "LedgerDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LedgerDO"]
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "x402-keys"
+database_id = "32edbfad-412f-47b3-8143-2ab488829ee9"
+
+[[kv_namespaces]]
+binding = "PREVIEW_KV"
+id = "27d40bcf46464acda578c4c8722d8ebd"
+preview_id = "da6da7b0ff814c4985d0c18285b5982c"
+
+[browser]
+binding = "MYBROWSER"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+head_sampling_rate = 1

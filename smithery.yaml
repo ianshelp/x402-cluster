@@ -1,0 +1,10 @@
+# Smithery configuration for x402-cluster
+# https://smithery.ai/docs/config#smitheryyaml
+
+name: x402-cluster
+version: 3.4.0
+description: "Serverless headless-browser web scraping, HTML-to-JSON schema extraction, and compliance checks for AI agents."
+
+startCommand:
+  type: http
+  url: "https://x402-cluster.ian-944.workers.dev/v1/mcp.json"

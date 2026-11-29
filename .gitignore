@@ -1,0 +1,17 @@
+
+.env
+.env.test
+.env.local
+*.pyc
+__pycache__/
+.pytest_cache/
+triage_digest*.md
+mcp-publisher.exe
+node_modules/
+dist/
+.wrangler/
+cdp_api_key.json
+monitor.js.txt
+*.pem
+*.key
+*.secret
