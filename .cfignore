@@ -1,0 +1,4 @@
+.env*
+.dev.vars*
+cdp_api_key.json
+*.pem

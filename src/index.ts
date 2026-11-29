@@ -466,7 +466,7 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
   const baseOrigin = origin || "https://x402-cluster.ian-944.workers.dev";
   const executeUrl = `${baseOrigin}/v1/execute`;
   const usdcAddress = env.USDC_ADDRESS || "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-  const treasuryAddress = env.TREASURY_ADDRESS || "0xB5b53744cBb19FCA04d20E560873f5ae2643E86D";
+  const treasuryAddress = env.TREASURY_ADDRESS || "0x5515aC3a47C51712630C7C8A85d300270a35C3C8";
 
   const standardAccepts = [
     {
