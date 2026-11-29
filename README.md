@@ -1,5 +1,70 @@
 # x402-cluster
 
+## Quick Start (30 Seconds, No API Key)
+
+Connect `x402-cluster` to your MCP client and test `preview_extract` for free—no signup, API key, or wallet required.
+
+### 1. Add to your MCP client
+
+**Cursor** (`.cursor/mcp.json` or `~/.cursor/mcp.json`):
+```json
+{
+  "mcpServers": {
+    "x402-cluster": {
+      "url": "[https://x402-cluster.ian-944.workers.dev/v1/mcp.json](https://x402-cluster.ian-944.workers.dev/v1/mcp.json)"
+    }
+  }
+}
+```
+
+**Windsurf** (`~/.codeium/windsurf/mcp_config.json`):
+```json
+{
+  "mcpServers": {
+    "x402-cluster": {
+      "serverUrl": "[https://x402-cluster.ian-944.workers.dev/v1/mcp.json](https://x402-cluster.ian-944.workers.dev/v1/mcp.json)"
+    }
+  }
+}
+```
+
+**Claude Desktop** (`claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "x402-cluster": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "[https://x402-cluster.ian-944.workers.dev/v1/mcp.json](https://x402-cluster.ian-944.workers.dev/v1/mcp.json)"
+      ]
+    }
+  }
+}
+```
+
+### 2. Paste this test prompt
+
+> Use `preview_extract` to scrape `https://news.ycombinator.com` and return the top 5 stories as JSON with `title`, `url`, and `points`.
+
+### 3. Example output
+
+```json
+{
+  "url": "[https://news.ycombinator.com](https://news.ycombinator.com)",
+  "stories": [
+    {
+      "title": "Example Story Title",
+      "url": "[https://example.com/article](https://example.com/article)",
+      "points": 342
+    }
+  ]
+}
+```
+
+When you're ready for full headless rendering, pagination, or bulk extraction, your agent can call the paid x402 tools automatically—pay per call with no monthly subscription.
+
 **Serverless Headless-Browser Scraping, HTML-to-JSON Schema Extraction, and Compliance MCP Server for AI Agents.**
 
 Zero local Docker bloat. Zero Chromium RAM leaks. Zero sign-up required to test.
