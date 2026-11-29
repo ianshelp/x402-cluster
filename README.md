@@ -1,8 +1,9 @@
-# x402-cluster
+# CheapScrape
 
-**Serverless Headless-Browser Scraping, HTML-to-JSON Schema Extraction, and Compliance MCP Server for AI Agents.**
+**Serverless Headless-Browser Scraping & Flat JSON Schema Extraction for AI Agents.**  
+*Powered by the x402 engine on Cloudflare Workers + Browser Run.*
 
-Zero local Docker bloat. Zero Chromium RAM leaks. Zero sign-up required to test.
+Zero local Docker bloat. Zero Chromium RAM leaks. Zero $49/mo subscriptions.
 
 - **Live MCP Endpoint (Streamable HTTP):** `https://x402-cluster.ian-944.workers.dev/v1/mcp.json`
 - **Direct API Execution:** `https://x402-cluster.ian-944.workers.dev/v1/execute`
@@ -47,7 +48,7 @@ curl -X POST https://x402-cluster.ian-944.workers.dev/v1/execute \
 ```json
 {
   "mcpServers": {
-    "x402-cluster": {
+    "cheapscrape": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-fetch", "https://x402-cluster.ian-944.workers.dev/v1/mcp.json"],
       "env": {

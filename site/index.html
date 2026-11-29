@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapScrape | $0.05 Serverless Scraping & Schema Extraction</title>
+    <meta name="description" content="CheapScrape — Serverless headless scraping & structured JSON extraction for AI agents and Claude Desktop. $0.05/call, no $49/mo subscriptions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #09090b; /* Zinc 950 */
+            color: #fafafa;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .code-window {
+            background-color: #18181b; /* Zinc 900 */
+            border: 1px solid #27272a; /* Zinc 800 */
+        }
+    </style>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "996835a9f8684cf5ae66078ee40b01c9"}'></script>
+    <meta name="google-site-verification" content="wNFhkJUxddcJuw5I7VYuxGoOkpUsMIm7shNir85o4u0" />
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-blue-500/30">
+
+    <!-- Navigation -->
+    <nav class="border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl tracking-tight">Cheap<span class="text-blue-400">Scrape</span></div>
+            <a href="https://github.com/ianshelp/x402-cluster" target="_blank" class="text-sm text-zinc-400 hover:text-white transition-colors">GitHub</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-grow">
+        <div class="max-w-6xl mx-auto px-6 py-24 text-center md:py-32">
+            <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium">
+                <span>Official MCP Server</span>
+                <span class="text-zinc-600">•</span>
+                <span class="text-zinc-400 font-mono text-xs">Powered by x402 Engine</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">
+                Clean web data for AI agents.<br>
+                <span class="gradient-text">Zero $49/mo subscriptions.</span>
+            </h1>
+            <p class="text-xl text-zinc-400 max-w-2xl mx-auto mb-12">
+                Stop dumping 80,000 raw HTML tokens into Claude. Send a URL and a schema to get deterministic flat JSON back for $0.05 per dynamic run.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://buy.stripe.com/bJeeVd123fOz71reI60kE00" class="w-full sm:w-auto px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-zinc-200 transition-colors">
+                    Buy $10 API Key
+                </a>
+                <a href="https://github.com/ianshelp/x402-cluster" class="w-full sm:w-auto px-8 py-4 bg-zinc-900 border border-zinc-800 text-white font-semibold rounded-lg hover:bg-zinc-800 transition-colors">
+                    View Documentation
+                </a>
+            </div>
+        </div>
+
+        <!-- Code Demo Section -->
+        <div class="max-w-4xl mx-auto px-6 pb-24">
+            <div class="code-window rounded-xl overflow-hidden shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/50">
+                    <div class="flex items-center">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                        </div>
+                        <div class="ml-4 text-xs text-zinc-400 font-mono">POST /v1/execute — Try it now (Zero-Auth)</div>
+                    </div>
+                    <button id="copy-btn" onclick="copyCurl()" class="text-xs px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono transition-colors flex items-center gap-1.5 border border-zinc-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span id="copy-text">Copy curl</span>
+                    </button>
+                </div>
+                <div class="p-6 text-sm font-mono overflow-x-auto text-zinc-300">
+<pre><code><span class="text-zinc-500"># Try it now (Zero-Auth, 3 calls/hr per IP)</span>
+curl -X POST https://x402-cluster.ian-944.workers.dev/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{"tool":"preview_extract","url":"https://news.ycombinator.com","target_schema":{"top_story":"string"}}'
+
+<span class="text-zinc-500"># Response:</span>
+<span class="text-green-400">{"top_story":"&lt;populated: string (83 chars)&gt;","preview_token":"prev_3dac50c6e9f94ae8ae5a2791657c3867"}</span></code></pre>
+                </div>
+            </div>
+
+            <!-- Feature Bullets -->
+            <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm text-zinc-400 font-mono">
+                <div class="flex items-start gap-2 bg-zinc-900/40 border border-zinc-800/80 rounded-lg p-3.5">
+                    <span class="text-blue-400 font-bold shrink-0">1.</span>
+                    <span><strong class="text-zinc-200">300s preview_token KV caching:</strong> zero snapshot drift and &lt;10ms paid unlocks (<code class="text-xs text-blue-300">X-Preview-Cache: HIT</code>).</span>
+                </div>
+                <div class="flex items-start gap-2 bg-zinc-900/40 border border-zinc-800/80 rounded-lg p-3.5">
+                    <span class="text-blue-400 font-bold shrink-0">2.</span>
+                    <span><strong class="text-zinc-200">Opt-in include_metadata: true flag:</strong> for resolved_url, HTTP status, and anti-bot block_reason while keeping flat JSON by default.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="border-t border-zinc-800 bg-zinc-900/20 py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-16">Pay per successful run.</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    
+                    <!-- Traditional Card -->
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+                        <h3 class="text-xl font-semibold mb-2">Prepaid API Key</h3>
+                        <p class="text-zinc-400 text-sm mb-6">Perfect for Claude Desktop and scripts.</p>
+                        <div class="text-4xl font-bold mb-6">$10.00</div>
+                        <ul class="space-y-3 mb-8 text-sm text-zinc-300">
+                            <li class="flex items-center">✓ $0.05 per headless React run</li>
+                            <li class="flex items-center">✓ $0.01 per static HTML fetch</li>
+                            <li class="flex items-center">✓ Free preview_extract mode to test any URL first</li>
+                            <li class="flex items-center">✓ Standard Bearer auth</li>
+                        </ul>
+                        <a href="https://buy.stripe.com/bJeeVd123fOz71reI60kE00" class="block text-center w-full py-3 bg-white text-black font-semibold rounded-lg hover:bg-zinc-200">Get API Key</a>
+                    </div>
+
+                    <!-- Crypto Card -->
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-blue-500/10 text-blue-400 text-xs font-semibold rounded-bl-lg">Agents Only</div>
+                        <h3 class="text-xl font-semibold mb-2">Base L2 USDC</h3>
+                        <p class="text-zinc-400 text-sm mb-6">Autonomous per-call micropayments.</p>
+                        <div class="text-4xl font-bold mb-6">$0.05 <span class="text-lg text-zinc-500 font-normal">/call</span></div>
+                        <ul class="space-y-3 mb-8 text-sm text-zinc-300">
+                            <li class="flex items-center">✓ No prepaid balance required</li>
+                            <li class="flex items-center">✓ EIP-3009 off-chain signatures</li>
+                            <li class="flex items-center">✓ Settle directly to your wallet</li>
+                        </ul>
+                        <a href="https://github.com/ianshelp/x402-cluster" class="block text-center w-full py-3 bg-zinc-800 text-white font-semibold rounded-lg hover:bg-zinc-700">Read Integration Guide</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-center text-sm text-zinc-500">
+        CheapScrape is built on Cloudflare Workers &amp; Browser Run. Powered by the x402 engine.
+    </footer>
+    <script>
+        function copyCurl() {
+            const cmd = `curl -X POST https://x402-cluster.ian-944.workers.dev/v1/execute \\\n  -H "Content-Type: application/json" \\\n  -d '{"tool":"preview_extract","url":"https://news.ycombinator.com","target_schema":{"top_story":"string"}}'`;
+            navigator.clipboard.writeText(cmd).then(() => {
+                const text = document.getElementById('copy-text');
+                if (text) {
+                    text.innerText = 'Copied!';
+                    setTimeout(() => { text.innerText = 'Copy curl'; }, 2000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

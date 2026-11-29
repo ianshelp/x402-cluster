@@ -39,9 +39,11 @@
   1. **Snapshot drift (Solved):** Implemented 300s `preview_token` KV cache (`PREVIEW_KV`). The paid extraction call reuses the pinned rendered snapshot without re-rendering or re-scraping, eliminating drift and dropping paid latency to <20ms.
   2. **Payment preference (Solved):** Clarified self-serve $10 prepaid `sk_live_` API key rail on landing page, README, and responses.
   3. **Output metadata (Solved):** Implemented `include_metadata: true` across all extraction tools. Returns `{ data, meta: { resolved_url, status, block_reason, cached } }` while preserving 100% strict flat schemas by default.
+  4. **Product Positioning & Rebrand (Option A):** Adopted front-facing identity **CheapScrape** ("Powered by the x402 engine") to eliminate web3 friction, target developers seeking an affordable alternative to $49/mo scraping subscriptions, and preserve existing Cloudflare Worker and Stripe webhook URLs.
 
 ## 5. Post-Thanksgiving Priorities & Roadmap
 - **Rule #1 — Distribution Before Feature Creep:** Prioritize getting real builders running live `preview_extract` calls and converting to keys before disappearing into long coding sprints.
+- **Brand Positioning:** Outreach and public-facing collateral standardized on **CheapScrape** (focus: $0.05/call vs. $49/mo subscriptions, zero token bloat).
 - **Growth / Distribution Channels Next:**
   - Targeted posts & helpful replies in `r/MCPservers`, `r/mcp`, and `r/webscraping` (focus on threads <6 hours old about Playwright/Docker RAM bloat, LLM token bloat from raw HTML, or MCP scraping).
   - Submit & claim listings on Smithery (`smithery.yaml`), Glama, and PulseMCP.
