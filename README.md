@@ -3,7 +3,7 @@
 **Serverless Headless-Browser Scraping & Flat JSON Schema Extraction for AI Agents.**  
 *Powered by the x402 engine on Cloudflare Workers + Browser Run.*
 
-Zero local Docker bloat. Zero Chromium RAM leaks. $0.05 per run. Zero subscriptions.
+Zero local Docker bloat. Zero Chromium RAM leaks. $0.01 per run. Zero subscriptions.
 
 - **Live MCP Endpoint (Streamable HTTP):** `https://x402-cluster.ian-944.workers.dev/v1/mcp.json`
 - **Direct API Execution:** `https://x402-cluster.ian-944.workers.dev/v1/execute`
@@ -69,7 +69,7 @@ Or connect directly via any streamable HTTP MCP client to:
 | Tool | Cost | Best For |
 | :--- | :--- | :--- |
 | **`preview_extract`** | **FREE** (3/hr per IP) | Test schema extraction on any page. Returns masked types + 300s `preview_token`. |
-| **`extract_dynamic_url`** | $0.05 / call | Full headless Chromium rendering on Cloudflare edge (React, Next.js, SPAs, dynamic tables). |
+| **`extract_dynamic_url`** | $0.01 / call | Full headless Chromium rendering on Cloudflare edge (React, Next.js, SPAs, dynamic tables). |
 | **`extract_from_url`** | $0.01 / call | Fast static HTML fetch + LLM entity normalization for docs, blogs, and articles. |
 | **`parse_web_schema`** | $0.01 / call | Extract a flat list of named keys out of unstructured raw text or DOM snippets. |
 | **`extract_structured_data`** | $0.01 / call | Strict schema validation & entity extraction for text snippets already in memory. |

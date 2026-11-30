@@ -86,13 +86,6 @@ async function checkPreviewRateLimit(
 }
 
 function getToolPricing(toolName?: string) {
-  if (toolName === "extract_dynamic_url") {
-    return {
-      costCents: 5,
-      atomicUsdc: "50000",
-      displayUsdc: "0.0500",
-    };
-  }
   return {
     costCents: 1,
     atomicUsdc: "10000",
@@ -489,10 +482,10 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
     {
       scheme: "exact",
       network: "eip155:8453",
-      amount: "50000",
-      maxAmountRequired: "50000",
+      amount: "10000",
+      maxAmountRequired: "10000",
       resource: executeUrl,
-      description: "Headless Chromium rendering + structured JSON extraction for JavaScript/SPA webpages ($0.05 USDC on Base or 5 prepaid credits).",
+      description: "Headless Chromium rendering + structured JSON extraction for JavaScript/SPA webpages ($0.01 USDC on Base or 1 prepaid credit).",
       mimeType: "application/json",
       asset: usdcAddress,
       token: usdcAddress,
@@ -662,7 +655,7 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
     {
       name: "extract_dynamic_url",
       description:
-        "Render a JavaScript-heavy webpage (React, Next.js, Vue, dynamic pricing tables, SPAs) in headless Chromium on Cloudflare's edge, wait for client-side hydration, and return strict typed JSON matching target_schema ($0.05/call or 5 prepaid credits).",
+        "Render a JavaScript-heavy webpage (React, Next.js, Vue, dynamic pricing tables, SPAs) in headless Chromium on Cloudflare's edge, wait for client-side hydration, and return strict typed JSON matching target_schema ($0.01/call or 1 prepaid credit).",
       annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
@@ -705,7 +698,7 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
       x402Version: 2,
       name: "x402-cluster-execute",
       description:
-        "Execute static/headless URL extraction, structured parsing, or compliance checks ($0.01 standard / $0.05 headless browser).",
+        "Execute static/headless URL extraction, structured parsing, or compliance checks ($0.01/call via x402 USDC or prepaid API key).",
       accepts: standardAccepts,
     },
     ...upgradedCoreTools.map((t) => ({
@@ -724,11 +717,11 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
     x402Version: 2,
     schema_version: "2024-11-05",
     name: "x402-cluster",
-    description: "Zero-signup static & headless-browser web scraping, HTML-to-JSON extraction & compliance checks ($0.01-$0.05/call via x402 USDC or prepaid API key).",
+    description: "Zero-signup static & headless-browser web scraping, HTML-to-JSON extraction & compliance checks ($0.01/call via x402 USDC or prepaid API key).",
     version: "3.4.0",
     info: {
       title: "x402 Structured Data & Headless URL Scraper",
-      description: "Zero-signup static & headless-browser web scraping, HTML-to-JSON extraction & compliance checks ($0.01-$0.05/call via x402 USDC or prepaid API key).",
+      description: "Zero-signup static & headless-browser web scraping, HTML-to-JSON extraction & compliance checks ($0.01/call via x402 USDC or prepaid API key).",
       contact: {
         name: "ianshelp",
         url: "https://github.com/ianshelp/x402-cluster",
@@ -736,7 +729,7 @@ async function handlePromoterManifest(env: Env, origin: string): Promise<Respons
     },
     pricing: {
       price_per_call: env.REQUIRED_PAYMENT_USDC || "0.0100",
-      headless_browser_price: "0.0500",
+      headless_browser_price: "0.0100",
       currency: "USDC",
       network: "Base L2 (8453)",
       scheme: "EIP-3009",
@@ -772,7 +765,7 @@ function handleTerms(): Response {
 1. MONETIZATION & BILLING
 - Billable requests accept either an off-chain cryptographic EIP-3009 authorization voucher on Base L2 OR a prepaid Bearer API key.
 - Standard tools (extract_from_url, extract_structured_data, parse_web_schema, validate_compliance): 0.0100 USDC (10,000 atomic units) or 1 cent ($0.01) prepaid credit.
-- Headless browser rendering (extract_dynamic_url): 0.0500 USDC (50,000 atomic units) or 5 cents ($0.05) prepaid credit.
+- Headless browser rendering (extract_dynamic_url): 0.0100 USDC (10,000 atomic units) or 1 cent ($0.01) prepaid credit.
 - Circle Standard: validBefore must provide at least 7 days buffer for batched settlement.
 
 2. BOUNDED COMPUTE & PAYLOAD CAPS
@@ -992,7 +985,7 @@ async function handleExecution(request: Request, env: Env): Promise<Response> {
         url: request.url,
         description:
           parsedBody.tool === "extract_dynamic_url"
-            ? "Headless Chromium rendering + structured JSON extraction for JavaScript webpages ($0.05 USDC on Base or 5 prepaid credits)."
+            ? "Headless Chromium rendering + structured JSON extraction for JavaScript webpages ($0.01 USDC on Base or 1 prepaid credit)."
             : "Zero-signup web scraping, HTML-to-JSON extraction, and payload compliance checks for AI agents ($0.01 USDC on Base or 1 prepaid credit).",
         mimeType: "application/json",
       },

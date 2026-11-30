@@ -25,7 +25,7 @@
 
 ## 3. Dual Payment Rails (Both Live)
 1. **Standard Fiat / Prepaid API Keys (No Crypto Needed):**
-   - Self-serve Stripe checkout: **$10 USD for 1,000 credits** (`$0.01–$0.05/call`), instant `sk_live_...` key delivery.
+   - Self-serve Stripe checkout: **$10 USD for 1,000 credits** (`$0.01/call`), instant `sk_live_...` key delivery.
    - Verified/debited per call via `verifyAndDebitApiKey` using `Authorization: Bearer sk_live_...`.
    - Responses return `X-Credits-Charged-Cents` and `X-Credits-Remaining-Cents` headers.
 2. **Crypto Micropayments (x402):**
@@ -43,7 +43,7 @@
 
 ## 5. Post-Thanksgiving Priorities & Roadmap
 - **Rule #1 — Distribution Before Feature Creep:** Prioritize getting real builders running live `preview_extract` calls and converting to keys before disappearing into long coding sprints.
-- **Brand Positioning:** Outreach and public-facing collateral standardized on **CheapScrape** (focus: $0.05/call vs. $49/mo subscriptions, zero token bloat).
+- **Brand Positioning:** Outreach and public-facing collateral standardized on **CheapScrape** (focus: $0.01/call vs. $49/mo subscriptions, zero token bloat).
 - **Growth / Distribution Channels Next:**
   - Targeted posts & helpful replies in `r/MCPservers`, `r/mcp`, and `r/webscraping` (focus on threads <6 hours old about Playwright/Docker RAM bloat, LLM token bloat from raw HTML, or MCP scraping).
   - Submit & claim listings on Smithery (`smithery.yaml`), Glama, and PulseMCP.
