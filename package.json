@@ -7,7 +7,8 @@
   "scripts": {
     "build": "wrangler deploy --dry-run --outdir dist",
     "typecheck": "tsc --noEmit",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "deploy:site": "wrangler pages deploy site --project-name x402-site"
   },
   "dependencies": {
     "@cloudflare/playwright": "^1.4.0",
